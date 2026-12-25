@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "On consimilarities and congruences between a matrix and its transpose"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  J. Vermeer asked in 2008 whether, for a nonsingular complex matrix A such that A conj(A) is not nonderogatory, there is
+  always a non-Hermitian matrix U with A conj(U) = U A^T. This repository has a paper that shows that the answer is yes and
+  finds the dimensions of the spaces of Hermitian and skew-Hermitian solutions, together with the converses of two theorems
+  of Vermeer on congruences, and two programs that check the statements. Not peer reviewed. The programs are under the MIT
+  License. The paper and the text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - consimilarity
+  - congruence
+  - transpose
+  - nonderogatory matrix
+  - Hermitian matrix

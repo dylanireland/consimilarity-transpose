@@ -1,0 +1,382 @@
+% On consimilarities and congruences between a matrix and its transpose. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={On consimilarities and congruences between a matrix and its transpose}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title{On consimilarities and congruences between a matrix and its transpose}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{15A24, 15A21, 15B57}
+\keywords{consimilarity, congruence, transpose, nonderogatory matrix, Hermitian matrix, cosquare}
+
+\begin{document}
+
+\begin{abstract}
+For a complex $n\times n$ matrix $A$, Vermeer studied in 2008 the matrices $U$ with $A\overline U=UA^T$. If $U$ is
+nonsingular, this means that $U$ is a consimilarity between $A$ and its transpose. Vermeer proved that all these $U$ are
+Hermitian if $A$ is nonsingular and $A\overline A$ is nonderogatory, and asked whether there is always a non-Hermitian one
+if $A$ is nonsingular and $A\overline A$ is not nonderogatory. We show that the answer is yes. More precisely, let $A$ be
+nonsingular and let $d$ be the dimension of the space of the matrices that commute with $A\overline A$. Then the Hermitian
+solutions form a real vector space of dimension $(d+n)/2$, the skew-Hermitian solutions form one of dimension $(d-n)/2$, and
+every solution is a sum of two such matrices. The proof rests on the map $U\mapsto UA^T$, which turns Hermitian solutions into
+symmetric matrices and skew-Hermitian solutions into skew-symmetric ones. We also prove the converses of two similar theorems
+of Vermeer. For nonsingular $A$, all $S$ with $SAS^T=A^T$ are involutions if and only if $A(A^{-1})^T$ is nonderogatory, and all
+$S$ with $SAS^*=A^T$ are coninvolutions if and only if $A(A^{-1})^*$ is nonderogatory.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Consimilarity}
+
+All matrices in this paper are complex. We write $\cj A$ for the matrix whose entries are the complex conjugates of the
+entries of $A$, and $A^*=\cj A^{\,T}$. Two $n\times n$ matrices $A$ and $B$ are \emph{consimilar} if there is a nonsingular
+matrix $S$ with $S^{-1}A\cj S=B$. This is the change of basis for the map $x\mapsto A\cj x$ on $\CC^n$. The square of this
+map is the linear map with the matrix $A\cj A$, and therefore $A\cj A$ plays an important role in what follows. Every matrix $A$
+is consimilar to its transpose $A^T$ \cite{HH}. We consider the real vector space
+\begin{equation}\label{eq:E}
+  \EE=\EE(A)=\{U\in\CC^{n\times n}:\ A\cj U=UA^T\},
+\end{equation}
+which is called $C^{con}(A,A^T)$ in \cite{Vermeer}. The nonsingular $U\in\EE$ are the matrices with $U^{-1}A\cj U=A^T$.
+
+A square matrix is \emph{nonderogatory} if its minimal polynomial is equal to its characteristic polynomial. This is the case if and only if
+every eigenvalue has only one eigenvector up to a factor, and also if and only if different Jordan blocks have different eigenvalues.
+
+Here is an example. The matrices
+\begin{equation}\label{eq:example}
+  A=\begin{pmatrix}1&2i\\0&1\end{pmatrix},\qquad
+  U=\begin{pmatrix}-2i&1\\-1&0\end{pmatrix},\qquad
+  V=\begin{pmatrix}2&i\\ -i&1\end{pmatrix}
+\end{equation}
+satisfy
+\[
+  A\cj U=UA^T=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\qquad\text{and}\qquad
+  A\cj V=VA^T=\begin{pmatrix}0&i\\ i&1\end{pmatrix}.
+\]
+So $U$ and $V$ belong to $\EE(A)$, and both are nonsingular. The matrix $V$ is Hermitian, but $U$ is not, since $U^*=-U$. Note
+that $A\cj A$ is the identity matrix of order $2$. So $A\cj A$ is not nonderogatory, although $A$ is nonderogatory.
+
+\subsection{The question}
+
+Vermeer \cite[Theorem 1.5]{Vermeer} proved that $\EE(A)$ contains a nonsingular Hermitian matrix for every $A$, and that all
+matrices in $\EE(A)$ are Hermitian if $A$ is nonsingular and $A\cj A$ is nonderogatory. According to \cite[Section 3.5]{Vermeer}
+both statements also follow from more general results of Bevis, Hall and Hartwig \cite{BHH}. After Theorem 3.13 of
+\cite[page 270]{Vermeer} the following question is asked for nonsingular $A$, in these words:
+\begin{quote}
+If $A\cj A$ is not nonderogatory, must $C^{con}(A,A^T)$ contain a non-Hermitian matrix?
+\end{quote}
+The introduction of \cite{Vermeer} asks the same for two similar theorems about congruences, see
+Theorem~\ref{thm:congruence} below. We have not found an answer to any of the three questions in the literature.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:main}
+Let $A$ be a square matrix. All matrices in $\EE(A)$ are Hermitian if and only if $A$ is nonsingular and $A\cj A$ is
+nonderogatory. If this is not the case, then $\EE(A)$ contains a skew-Hermitian matrix that is not $0$, and also a nonsingular matrix
+that is not Hermitian.
+\end{theorem}
+
+So the answer to the question is yes. For nonsingular $A$ we can say how many matrices of each kind there are.
+
+\begin{theorem}\label{thm:dimension}
+Let $A$ be a nonsingular $n\times n$ matrix, and let $d$ be the dimension of the complex vector space of all matrices that
+commute with $A\cj A$. Then $\EE(A)$ is the direct sum of the real vector space of its Hermitian elements, which has dimension
+$(d+n)/2$, and the real vector space of its skew-Hermitian elements, which has dimension $(d-n)/2$.
+
+If $n_1,\dots,n_m$ are the orders of the Jordan blocks of $A\cj A$, then $(d-n)/2$ is the sum of the numbers $\min(n_a,n_b)$ over
+all pairs $a<b$ such that the blocks $a$ and $b$ have the same eigenvalue.
+\end{theorem}
+
+That $\EE(A)$ has the real dimension $d$ is proved in \cite[Proposition 3.4]{Vermeer}. It is also noted there that the Hermitian
+elements form a space whose dimension is at least the degree of the minimal polynomial of $A\cj A$, and that it can be larger. For
+the matrix $A$ in \eqref{eq:example} we have $n=2$ and $d=4$, and the two dimensions are $3$ and $1$.
+
+The same kind of question can be asked for congruences. A matrix $S$ is an \emph{involution} if $S^2=1$, and a
+\emph{coninvolution} if $S\cj S=1$, where $1$ is the identity matrix. For every $A$ there are an involution $S$ with $SAS^T=A^T$
+and a coninvolution $S$ with $SAS^*=A^T$ \cite{Gow,HS2}.
+
+\begin{theorem}\label{thm:congruence}
+Let $A$ be a nonsingular matrix.
+\begin{enumerate}
+\item[(a)] All matrices $S$ with $SAS^T=A^T$ are involutions if and only if $A(A^{-1})^T$ is nonderogatory.
+\item[(b)] All matrices $S$ with $SAS^*=A^T$ are coninvolutions if and only if $A(A^{-1})^*$ is nonderogatory.
+\end{enumerate}
+\end{theorem}
+
+That these conditions are sufficient was proved by Vermeer \cite[Theorems 1.7 and 1.9]{Vermeer}. Whether they are necessary was left open there.
+
+
+\section{Consimilarities}\label{sec:con}
+
+Let $A$ be a nonsingular $n\times n$ matrix and $B=A\cj A$. Then $B^T=A^*A^T$. Besides $\EE$ we consider the complex vector space
+\[
+  \ZZ=\{Z\in\CC^{n\times n}:\ BZ=ZB^T\}.
+\]
+If $U\in\EE$, then $U^*\in\EE$, because the transpose of $A\cj U=UA^T$ is $U^*A^T=AU^T=A\,\cj{U^*}$. If $Z\in\ZZ$, then
+$Z^T\in\ZZ$, because the transpose of $BZ=ZB^T$ is $Z^TB^T=BZ^T$. For $\varepsilon\in\{1,-1\}$ let
+\[
+  \EE_\varepsilon=\{U\in\EE:\ U^*=\varepsilon U\}\qquad\text{and}\qquad\ZZ_\varepsilon=\{Z\in\ZZ:\ Z^T=\varepsilon Z\}.
+\]
+By writing $U=\frac12(U+U^*)+\frac12(U-U^*)$ and $Z=\frac12(Z+Z^T)+\frac12(Z-Z^T)$ we see that
+\begin{equation}\label{eq:sums}
+  \EE=\EE_1\oplus\EE_{-1}\qquad\text{and}\qquad\ZZ=\ZZ_1\oplus\ZZ_{-1}.
+\end{equation}
+
+\begin{lemma}\label{lem:real}
+Let $\varepsilon\in\{1,-1\}$. If $U\in\EE_\varepsilon$, then $UA^T\in\ZZ_\varepsilon$. Every $Z\in\ZZ_\varepsilon$ can be written in
+exactly one way as $Z=(U+iU')A^T$ with $U,U'\in\EE_\varepsilon$. Hence the real dimension of $\EE_\varepsilon$ is equal to the
+complex dimension of $\ZZ_\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+Let $U\in\EE_\varepsilon$ and $Z=UA^T=A\cj U$. Then $\cj AU=\cj{A\cj U}=\cj{UA^T}=\cj UA^*$, and therefore
+\[
+  BZ=A\cj AUA^T=A\cj UA^*A^T=ZB^T.
+\]
+Moreover $Z^T=(A\cj U)^T=U^*A^T=\varepsilon UA^T=\varepsilon Z$. This proves the first statement.
+
+Now let $Z\in\ZZ_\varepsilon$ and $X=Z(A^T)^{-1}$. Then $XA^T=Z$, and the transpose of this equation is
+\begin{equation}\label{eq:one}
+  AX^T=Z^T=\varepsilon Z=\varepsilon XA^T.
+\end{equation}
+We claim that also
+\begin{equation}\label{eq:two}
+  A\cj X=\varepsilon X^*A^T.
+\end{equation}
+It is enough to show this after multiplication by $\cj A$ from the left and by $A^*$ from the right. The complex conjugates of
+$XA^T=Z$ and of $AX^T=\varepsilon Z$ are $\cj XA^*=\cj Z$ and $\cj AX^*=\varepsilon\cj Z$. So the left side becomes
+$\cj AA\cj Z=\cj{BZ}$, and the right side becomes $\cj ZA^TA^*=\cj{ZB^T}$. These two matrices are equal.
+
+For $c\in\CC$ let
+\begin{equation}\label{eq:Uc}
+  U_c=cX+\varepsilon\cj c\,X^*.
+\end{equation}
+Then $U_c^*=\cj cX^*+\varepsilon cX=\varepsilon U_c$. By \eqref{eq:two} and \eqref{eq:one},
+\[
+  A\,\cj{U_c}=\cj c\,A\cj X+\varepsilon c\,AX^T=\varepsilon\cj c\,X^*A^T+c\,XA^T=U_cA^T .
+\]
+So $U_c\in\EE_\varepsilon$ for all $c$. Now $U=\frac12U_1$ and $U'=-\frac12U_i$ satisfy
+$U+iU'=\frac12(X+\varepsilon X^*)+\frac12(X-\varepsilon X^*)=X$, that is, $Z=(U+iU')A^T$.
+
+This representation is unique: if $U+iU'=0$ with $U,U'\in\EE$, then $A\cj U=iA\cj{U'}=iU'A^T=-UA^T=-A\cj U$, so
+$A\cj U=0$ and $U=U'=0$. Hence $\ZZ_\varepsilon$ is the direct sum of the real vector spaces $\{UA^T:U\in\EE_\varepsilon\}$ and
+$\{iUA^T:U\in\EE_\varepsilon\}$. Both have the same dimension as $\EE_\varepsilon$.
+\end{proof}
+
+\begin{lemma}\label{lem:count}
+Let $B$ be any $n\times n$ matrix, and let $d$ be the dimension of the space of the matrices that commute with $B$. Then
+$\dim_\CC\ZZ_1=(d+n)/2$ and $\dim_\CC\ZZ_{-1}=(d-n)/2$.
+\end{lemma}
+
+\begin{proof}
+If $B=QJQ^{-1}$, then $Z\mapsto QZQ^T$ is a bijection from $\{Z:JZ=ZJ^T\}$ to $\ZZ$ that maps symmetric matrices to symmetric
+ones and skew-symmetric matrices to skew-symmetric ones. So we may assume that $B=J$ is the direct sum of Jordan blocks
+$J_1,\dots,J_m$ of orders $n_1,\dots,n_m$. Let $F_a$ be the matrix of order $n_a$ with entries $1$ on the diagonal from the lower
+left to the upper right corner and entries $0$ elsewhere, and let $F$ be the direct sum of $F_1,\dots,F_m$. We have
+$J_aF_a=F_aJ_a^T$ and $JF=FJ^T$. Hence $Y\mapsto YF$ is a bijection from the matrices $Y$ that commute with $J$ to $\ZZ$, and
+$\dim\ZZ=d$.
+
+We compute the trace of the linear map $Z\mapsto Z^T$ on $\ZZ$. Divide $Z$ into blocks $Z_{ab}$ of the size $n_a\times n_b$. Then
+$Z\in\ZZ$ means that $J_aZ_{ab}=Z_{ab}J_b^T$ for all $a$ and $b$. The transposition moves the block in the place $(a,b)$ to the
+place $(b,a)$. So only the blocks with $a=b$ contribute to the trace. The solutions of $J_aZ_{aa}=Z_{aa}J_a^T$ are the matrices
+$p(J_a)F_a$ with polynomials $p$, since only polynomials in $J_a$ commute with $J_a$. They form a space of dimension $n_a$, and
+they are symmetric, because
+\[
+  (p(J_a)F_a)^T=F_a\,p(J_a^T)=p(J_a)F_a .
+\]
+So the trace is $n_1+\dots+n_m=n$. On the other hand it is $\dim\ZZ_1-\dim\ZZ_{-1}$. Together with $\dim\ZZ_1+\dim\ZZ_{-1}=d$ this
+proves the lemma.
+\end{proof}
+
+For the space $\ZZ_{-1}$ the lemma contains a theorem of Taussky and Zassenhaus \cite{TZ}: all matrices in $\ZZ$ are symmetric if and
+only if $B$ is nonderogatory. The lemma is also a case of an identity of Kostant and Rallis \cite{KR} (quoted from \cite[Lemma
+4.1]{Levy}). Let an involution of a reductive Lie algebra be given, let $\mathfrak k$ and $\mathfrak p$ be its eigenspaces for the
+eigenvalues $1$ and $-1$, and let $x\in\mathfrak p$. If $\mathfrak k^x$ and $\mathfrak p^x$ are the subspaces of the elements that commute
+with $x$, then $\dim\mathfrak k^x-\dim\mathfrak p^x=\dim\mathfrak k-\dim\mathfrak p$. For the involution $X\mapsto-X^T$ of the Lie algebra
+of all $n\times n$ matrices the two eigenspaces consist of the skew-symmetric and of the symmetric matrices. So this is the lemma
+for symmetric $B$, and every complex matrix is similar to a symmetric one.
+
+\begin{proof}[Proof of Theorem~\ref{thm:dimension}]
+The first part follows from \eqref{eq:sums} and the two lemmas. The equation $J_aY_{ab}=Y_{ab}J_b$ has a space of solutions of
+dimension $\min(n_a,n_b)$ if the two eigenvalues are equal, and only the solution $0$ if they are not. So $d$ is the sum of
+$\min(n_a,n_b)$ over all pairs $(a,b)$ for which the eigenvalues are equal. The pairs with $a=b$ contribute $n$, and this proves the
+second part.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $A$ is nonsingular, then all matrices in $\EE$ are Hermitian if and only if $\EE_{-1}=0$, that is, $d=n$. By the second part of
+Theorem~\ref{thm:dimension} this means that no two Jordan blocks of $A\cj A$ have the same eigenvalue.
+
+If $A$ is singular, let $k\ne0$ be a column vector with $Ak=0$, and let $U=i\,\cj k\,k^T$. Then $U\ne0$, $U^*=-U$, and both
+$A\cj U=-i\,(Ak)\,k^*$ and $UA^T=i\,\cj k\,(Ak)^T$ are $0$. So $U$ is a skew-Hermitian matrix in $\EE$.
+
+In both cases, if $U\ne0$ is a skew-Hermitian matrix in $\EE$, take a nonsingular Hermitian matrix $V\in\EE$ \cite[Theorem
+1.5]{Vermeer}. For real $t$ the matrix $V+tU$ belongs to $\EE$. It is nonsingular for all but finitely many $t$, and it is not Hermitian
+for $t\ne0$.
+\end{proof}
+
+The proof of Lemma~\ref{lem:real} shows how to find a skew-Hermitian matrix. If $A$ is nonsingular and $A\cj A$ is not
+nonderogatory, take a matrix $W\ne0$ with $A\cj AW=WA^*A^T$ and $W^T=-W$, and let $X=W(A^T)^{-1}$. Then
+\begin{equation}\label{eq:explicit}
+  X-X^*\qquad\text{and}\qquad i(X+X^*)
+\end{equation}
+are skew-Hermitian matrices in $\EE(A)$, and at least one of them is not $0$. In the example \eqref{eq:example} we can take
+$W=\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)$, and this gives $X=U$ and $X-X^*=2U$.
+
+\section{Congruences}\label{sec:cong}
+
+For a nonsingular matrix $A$ let $\gamma(A)=A(A^{-1})^T$ and $\gamma_*(A)=A(A^{-1})^*$. These matrices are called the cosquare and the
+*cosquare of $A$. We have $\gamma(QAQ^T)=Q\gamma(A)Q^{-1}$ and $\gamma_*(QAQ^*)=Q\gamma_*(A)Q^{-1}$ for every nonsingular $Q$.
+
+\begin{lemma}\label{lem:sum}
+Let $A$ be the direct sum of two nonsingular matrices $A_1$ and $A_2$.
+\begin{enumerate}
+\item[(a)] If $\gamma(A_1)$ and $\gamma(A_2)$ have a common eigenvalue, then there is an $S$ with $SAS^T=A^T$ and $S^2\ne1$.
+\item[(b)] If $\gamma_*(A_1)$ and $\gamma_*(A_2)$ have a common eigenvalue, then there is an $S$ with $SAS^*=A^T$ and $S\cj S\ne1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $\mu$ be a common eigenvalue, $\gamma(A_1)x=\mu x$ and $y^T\gamma(A_2)=\mu y^T$ with $x,y\ne0$. For $Y=xy^T\ne0$ we have
+$\gamma(A_1)Y=Y\gamma(A_2)$, that is, $A_1(A_1^{-1})^TYA_2^T=YA_2$. Hence the matrix
+\[
+  X=\begin{pmatrix}0&Y\\-A_2Y^TA_1^{-1}&0\end{pmatrix}\quad\text{satisfies}\quad
+  XA=\begin{pmatrix}0&YA_2\\-A_2Y^T&0\end{pmatrix}=-AX^T .
+\]
+It follows that $e^{tX}A=Ae^{-tX^T}$ and $e^{tX}A(e^{tX})^T=A$ for all real $t$.
+
+By \cite{Gow} there are involutions $S_1$ and $S_2$ with $S_1A_1S_1^T=A_1^T$ and $S_2A_2S_2^T=A_2^T$. For $\varepsilon\in\{1,-1\}$ let $D_\varepsilon$ be
+the direct sum of $S_1$ and $\varepsilon S_2$, and let $S_\varepsilon(t)=D_\varepsilon e^{tX}$. Then
+$S_\varepsilon(t)AS_\varepsilon(t)^T=D_\varepsilon AD_\varepsilon^T=A^T$. Suppose that $S_\varepsilon(t)^2=1$ for all $t$ and both
+$\varepsilon$. The derivative at $t=0$ gives $D_\varepsilon XD_\varepsilon+X=0$, because $D_\varepsilon^2=1$. In the upper right
+block this is $\varepsilon S_1YS_2+Y=0$. Adding these two equations we get $Y=0$, a contradiction.
+
+(b) We argue in the same way. Now $Y\ne0$ satisfies $\gamma_*(A_1)Y=Y\gamma_*(A_2)$, and in $X$ we replace $Y^T$ by $Y^*$. Then
+$XA=-AX^*$ and $e^{tX}A(e^{tX})^*=A$ for all real $t$. By \cite{HS2} there are coninvolutions $S_1$ and $S_2$ with $S_1A_1S_1^*=A_1^T$ and
+$S_2A_2S_2^*=A_2^T$. If $S_\varepsilon(t)\cj{S_\varepsilon(t)}=1$ for all $t$ and both $\varepsilon$, then the derivative at $t=0$ gives
+$D_\varepsilon X\cj{D_\varepsilon}+\cj X=0$, and in the upper right block $\varepsilon S_1Y\cj{S_2}+\cj Y=0$. Again $Y=0$, a
+contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:congruence}]
+It remains to show that the conditions are necessary.
+
+(a) Suppose that $\gamma(A)$ is not nonderogatory. If $B=QAQ^T$ with a nonsingular $Q$, then $SAS^T=A^T$ if and only if
+$S'BS'^T=B^T$ for $S'=QSQ^{-1}$. So we may replace $A$ by its canonical form for congruence \cite[Theorem 1.1]{HS1}. Since $A$ is nonsingular, it is a direct sum
+of blocks $\Gamma_k$ of order $k$, whose cosquare is similar to a single Jordan block, and of blocks
+\[
+  H_{2k}(\mu)=\begin{pmatrix}0&1\\ J&0\end{pmatrix}\qquad(\mu\ne0),
+\]
+where $J$ is the Jordan block of order $k$ with the eigenvalue $\mu$, and whose cosquare is similar to the direct sum of two Jordan
+blocks with the eigenvalues $\mu$ and $\mu^{-1}$. By assumption, two Jordan blocks of $\gamma(A)$ have the same eigenvalue. If they come from
+two different summands of $A$, we take one of these as $A_1$ and the direct sum of all the others as $A_2$ (the order of the summands does not
+matter), and Lemma~\ref{lem:sum}(a) gives the matrix $S$ that we need. Otherwise they come from one summand
+$H_{2k}(\mu)$ with $\mu=\mu^{-1}$. Then $J$ is similar to $J^{-1}$. Let $L$ be a matrix with $L^{-1}JL=J^{-1}$, and let $S_c$ be the
+direct sum of $P=cL^T$ and $Q=c^{-1}JL^{-1}$, where $c\ne0$ is a number. Then $PQ^T=J^T$ and $QJP^T=JL^{-1}JL=1$, so that
+\[
+  S_c\,H_{2k}(\mu)\,S_c^T=\begin{pmatrix}0&PQ^T\\ QJP^T&0\end{pmatrix}=\begin{pmatrix}0&J^T\\1&0\end{pmatrix}=H_{2k}(\mu)^T .
+\]
+The equation $P^2=c^2(L^T)^2=1$ holds for at most two values of $c$. For all other $c$ the matrix $S_c$ is not an involution, and
+neither is its direct sum with matrices $S_j$ that satisfy $S_jA_jS_j^T=A_j^T$ for the other summands $A_j$.
+
+(b) Suppose that $\gamma_*(A)$ is not nonderogatory. If $B=QAQ^*$, then $SAS^*=A^T$ if and only if $S'BS'^*=B^T$ for
+$S'=\cj QSQ^{-1}$, and $S'\cj{S'}=\cj Q\,S\cj S\,\cj Q^{-1}$. So we may replace $A$ by its canonical form for *congruence
+\cite[Theorem 1.1]{HS1}. Since $A$ is nonsingular, it is a direct sum of blocks $\lambda\Delta_k$ with $|\lambda|=1$, whose *cosquare is similar to a single Jordan
+block, and of blocks $H_{2k}(\mu)$ with $|\mu|>1$, whose *cosquare is similar to the direct sum of two Jordan blocks with the
+eigenvalues $\mu$ and $\cj\mu^{\,-1}$. These two numbers are different. So two Jordan blocks of $\gamma_*(A)$ with the same eigenvalue come
+from two different summands of $A$, and Lemma~\ref{lem:sum}(b) completes the proof.
+\end{proof}
+
+\section{Programs}\label{sec:programs}
+
+Two programs accompany this paper as ancillary files. They are written in Python, need no other packages, use exact arithmetic
+and run for less than a minute each.
+
+The program \file{verify.py} solves $A\cj U=UA^T$ as a system of linear equations for the real and imaginary parts of the entries of $U$. It checks
+\eqref{eq:example}, Theorems~\ref{thm:main} and~\ref{thm:dimension} and \eqref{eq:explicit} for all $625$ matrices of order $2$ with entries in
+$\{0,1,-1,i,-i\}$ and for $40$ matrices of order $3$ and $4$, and it constructs matrices $S$ as in Section~\ref{sec:cong} for $22$ matrices $A$.
+
+The program \file{second\_check.py} shares no code with the first one. It uses that every matrix is consimilar to a real matrix \cite{HH}, and checks the
+dimensions in Theorem~\ref{thm:dimension} for the $2254$ real Jordan forms of order at most $6$ with eigenvalues among $\pm1$, $\pm2$, $\pm i$, $\pm2i$,
+$\pm1\pm i$ and $1\pm2i$. It also finds skew-Hermitian matrices in $\EE(A)$ in another way, from two eigenvectors.
+
+No computation is used in the proofs.
+
+\section{Questions}\label{sec:questions}
+
+Theorem~\ref{thm:main} covers all square matrices, but Theorem~\ref{thm:congruence} only nonsingular ones. For
+$A=\bigl(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\bigr)$ the matrices $S$ with $SAS^T=A^T$ are the matrices
+$\bigl(\begin{smallmatrix}0&q\\1/q&0\end{smallmatrix}\bigr)$ with $q\ne0$, and all of them are involutions. For the zero matrix of
+order $1$ this is not so. For which singular matrices $A$ are all $S$ with $SAS^T=A^T$ involutions, and for which are all $S$ with
+$SAS^*=A^T$ coninvolutions?
+
+Another question from \cite[Section 4.3]{Vermeer} is still open as far as we know. Suppose that $SAS^T=A^*$ for some nonsingular matrix
+$S$. For which $A$ are all these $S$ coninvolutions? Vermeer shows that it is not enough that $A(A^{-1})^T$ is nonderogatory.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{BHH}
+J. H. Bevis, F. J. Hall, and R. E. Hartwig, The matrix equation $A\overline X-XB=C$ and its special cases, \emph{SIAM J. Matrix Anal.
+Appl.} \textbf{9} (1988), 348-359. \href{https://doi.org/10.1137/0609029}{doi:10.1137/0609029}.
+
+\bibitem{Gow}
+R. Gow, The equivalence of an invertible matrix to its transpose, \emph{Linear and Multilinear Algebra} \textbf{8} (1980), 329-336.
+\href{https://doi.org/10.1080/03081088008817337}{doi:10.1080/03081088008817337}.
+
+\bibitem{HH}
+Y. Hong and R. A. Horn, A canonical form for matrices under consimilarity, \emph{Linear Algebra Appl.} \textbf{102} (1988), 143-168.
+\href{https://doi.org/10.1016/0024-3795(88)90324-2}{doi:10.1016/0024-3795(88)90324-2}.
+
+\bibitem{HS2}
+R. A. Horn and V. V. Sergeichuk, Congruences of a square matrix and its transpose, \emph{Linear Algebra Appl.} \textbf{389} (2004),
+347-353. \href{https://arxiv.org/abs/0709.2489}{arXiv:0709.2489}.
+
+\bibitem{HS1}
+R. A. Horn and V. V. Sergeichuk, Canonical forms for complex matrix congruence and *congruence, \emph{Linear Algebra Appl.}
+\textbf{416} (2006), 1010-1032. \href{https://arxiv.org/abs/0709.2473}{arXiv:0709.2473}.
+
+\bibitem{KR}
+B. Kostant and S. Rallis, Orbits and representations associated with symmetric spaces, \emph{Amer. J. Math.} \textbf{93} (1971),
+753-809. \href{https://doi.org/10.2307/2373470}{doi:10.2307/2373470}.
+
+\bibitem{Levy}
+P. Levy, Involutions of reductive Lie algebras in positive characteristic, \emph{Adv. Math.} \textbf{210} (2007), 505-559.
+\href{https://arxiv.org/abs/math/0501334}{arXiv:math/0501334}.
+
+\bibitem{TZ}
+O. Taussky and H. Zassenhaus, On the similarity transformation between a matrix and its transpose, \emph{Pacific J. Math.}
+\textbf{9} (1959), 893-896. \href{https://doi.org/10.2140/pjm.1959.9.893}{doi:10.2140/pjm.1959.9.893}.
+
+\bibitem{Vermeer}
+J. Vermeer, On (con)similarities and congruences between $A$ and $A^*$, $A^T$ or $\overline A$, \emph{Electron. J. Linear Algebra}
+\textbf{17} (2008), 258-283. \href{https://doi.org/10.13001/1081-3810.1262}{doi:10.13001/1081-3810.1262}.
+
+\end{thebibliography}
+
+\end{document}
