@@ -66,7 +66,7 @@ the numbers with the theorem. It also builds the matrices S of the third theorem
     python3 second_check.py
 
 This takes a few seconds. It shares no code with the first program and uses real matrices only: it goes through 2254 Jordan
-forms with up to six rows. Both programs run on GitHub after every change.
+forms with up to six rows.
 
 That the statements hold for all matrices rests on the proofs in the paper, not on the programs.
 
