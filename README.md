@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.11768](https://hexagonmath.org/2612.11768).
 
 In 2008 J. Vermeer asked a question about square matrices of complex numbers [1]. The paper in this repository,
 [paper.tex](paper.tex), answers it and two similar questions from the same work.
