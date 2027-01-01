@@ -74,6 +74,9 @@ That the statements hold for all matrices rests on the proofs in the paper, not 
 
 - The question is on page 270 of [1], after Theorem 3.13. That the conditions in the three theorems are sufficient is proved in
   [1]. That d is the dimension of the space of all U is Proposition 3.4 there.
+- For the similar equation A conj(V) = V A*, Theorem 1.4 of [1] has both directions: if A can be inverted, all V are symmetric
+  if and only if A conj(A) is nonderogatory. Corollary 3.5 of [1] is the first step of our count: every solution X of
+  A conj(A) X = X A^T A* is U + iU' for exactly one pair of solutions U, U' of the equation above.
 - For the equation B W = W B^T, O. Taussky and H. Zassenhaus proved in 1959 that all solutions are symmetric if and only if B is
   nonderogatory [2].
 - That the symmetric solutions W form a space of dimension (d+n)/2 and the skew-symmetric ones a space of dimension (d-n)/2 also

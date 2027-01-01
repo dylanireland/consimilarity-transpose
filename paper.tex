@@ -81,8 +81,11 @@ that $A\cj A$ is the identity matrix of order $2$. So $A\cj A$ is not nonderogat
 
 Vermeer \cite[Theorem 1.5]{Vermeer} proved that $\EE(A)$ contains a nonsingular Hermitian matrix for every $A$, and that all
 matrices in $\EE(A)$ are Hermitian if $A$ is nonsingular and $A\cj A$ is nonderogatory. According to \cite[Section 3.5]{Vermeer}
-both statements also follow from more general results of Bevis, Hall and Hartwig \cite{BHH}. After Theorem 3.13 of
-\cite[page 270]{Vermeer} the following question is asked for nonsingular $A$, in these words:
+both statements also follow from more general results of Bevis, Hall and Hartwig \cite{BHH}.
+For the matrices $V$ with $A\cj V=VA^*$ Vermeer proved both directions \cite[Theorem 1.4]{Vermeer}: if $A$ is nonsingular, all these
+$V$ are symmetric if and only if $A\cj A$ is nonderogatory. According to \cite[Section 3.5]{Vermeer} this follows from \cite{BHH} as
+well. For $\EE(A)$ the converse was left open.
+After Theorem 3.13 of \cite[page 270]{Vermeer} the following question is asked for nonsingular $A$, in these words:
 \begin{quote}
 If $A\cj A$ is not nonderogatory, must $C^{con}(A,A^T)$ contain a non-Hermitian matrix?
 \end{quote}
@@ -183,6 +186,10 @@ This representation is unique: if $U+iU'=0$ with $U,U'\in\EE$, then $A\cj U=iA\c
 $A\cj U=0$ and $U=U'=0$. Hence $\ZZ_\varepsilon$ is the direct sum of the real vector spaces $\{UA^T:U\in\EE_\varepsilon\}$ and
 $\{iUA^T:U\in\EE_\varepsilon\}$. Both have the same dimension as $\EE_\varepsilon$.
 \end{proof}
+
+Without the signs $\varepsilon$ the lemma is due to Vermeer \cite[Corollary 3.5]{Vermeer}: every matrix $X$ with $A\cj AX=XA^TA^*$ can be
+written in exactly one way as $X=U+iU'$ with $U,U'\in\EE$. Here we also need that $U\mapsto UA^T$ turns Hermitian matrices into symmetric
+ones and skew-Hermitian matrices into skew-symmetric ones.
 
 \begin{lemma}\label{lem:count}
 Let $B$ be any $n\times n$ matrix, and let $d$ be the dimension of the space of the matrices that commute with $B$. Then
